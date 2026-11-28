@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>석준 ♥ 나경 결혼합니다</title>
+<!-- 카카오톡 공유 미리보기 (사이트 주소가 생기면 og:image를 전체 주소로 바꾸세요) -->
+<meta property="og:title" content="석준 ♥ 나경 결혼합니다">
+<meta property="og:description" content="2027년 10월 2일 토요일 · 예식장 이름">
+<meta property="og:image" content="images/main.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf8f4; --ink:#3d3631; --soft:#8a7f76; --accent:#b8916b; --line:#e8dfd5; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#efe9e2}
+  body{font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
+  .serif{font-family:'Noto Serif KR',serif}
+
+  /* ---------- 1. 인트로 ---------- */
+  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#2b2622;cursor:pointer}
+  #intro .photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+    transition:opacity 1s ease, filter 1.6s ease, transform 6s ease;transform:scale(1.08)}
+  #intro .cover{position:relative;text-align:center;color:#f5eee6;transition:opacity .6s ease}
+  #intro .cover .small{font-size:12px;letter-spacing:.35em;opacity:.7}
+  #intro .cover .names{font-size:26px;margin:18px 0 10px;letter-spacing:.08em}
+  #intro .cover .tap{margin-top:40px;font-size:13px;opacity:.75;animation:blink 2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  #intro.step1 .cover{opacity:0}
+  #intro.step1 .photo{opacity:1;transform:scale(1)}
+  #intro.step2 .photo{filter:blur(14px) brightness(1.15)}
+  #intro.done{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+
+  /* ---------- 2. 메인 사진 ---------- */
+  .hero{position:relative;height:88vh;max-height:760px;background-size:cover;background-position:center}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 55%,rgba(251,248,244,1) 100%)}
+  .hero .txt{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:2}
+  .hero .date{font-size:13px;letter-spacing:.3em;color:var(--soft)}
+  .hero .names{font-size:28px;margin-top:10px;letter-spacing:.06em}
+  .hero .names span{color:var(--accent);margin:0 10px;font-size:20px}
+
+  section{padding:64px 28px;text-align:center;border-top:1px solid var(--line)}
+  .label{font-size:11px;letter-spacing:.4em;color:var(--accent);margin-bottom:22px}
+  h2{font-size:20px;font-weight:600;margin-bottom:26px}
+  .sub{font-size:13px;color:var(--soft);margin:-14px 0 22px;line-height:1.7}
+
+  /* ---------- 3. 인사말 ---------- */
+  .greeting p{font-size:15px;line-height:2.1;color:var(--ink)}
+  .parents{margin-top:36px;font-size:14px;line-height:2;color:var(--soft)}
+  .parents b{color:var(--ink);font-weight:500}
+
+  /* ---------- 4. 오시는 길 ---------- */
+  .when{font-size:16px;line-height:1.9}
+  .when .hall{color:var(--soft);font-size:14px}
+  .map-btns{display:flex;gap:8px;justify-content:center;margin:24px 0 32px}
+  .map-btns a{flex:1;max-width:130px;padding:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    font-size:13px;color:var(--ink);text-decoration:none}
+  .info{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+  .info div{padding:18px 0;border-bottom:1px solid var(--line)}
+  .info div:last-child{border-bottom:none}
+  .info h3{font-size:13px;color:var(--accent);margin-bottom:8px;font-weight:500}
+  .info p{font-size:14px;line-height:1.8;color:var(--ink)}
+
+  /* ---------- 5. 픽셀 러닝 게임 ---------- */
+  .game-box{position:relative;border-radius:14px;overflow:hidden;border:3px solid #3d3631;background:#cfe8f3;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+  #game{display:block;width:100%;aspect-ratio:200/112;image-rendering:pixelated;image-rendering:crisp-edges}
+  .hud{position:absolute;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;font-weight:500;color:#3d3631;pointer-events:none}
+  .hud .lives{font-size:13px;color:#e8506a;letter-spacing:1px}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(43,38,34,.55);color:#fff;text-align:center;padding:12px;gap:10px}
+  .overlay.hide{display:none}
+  .overlay .big{font-size:18px;font-weight:600}
+  .overlay .mid{font-size:13px;opacity:.92;line-height:1.6}
+  .overlay button{font:inherit;font-size:14px;padding:10px 20px;border-radius:999px;border:none;background:#fff;color:#3d3631;cursor:pointer}
+  .banner{position:absolute;left:0;right:0;top:30%;text-align:center;pointer-events:none;transition:opacity .4s}
+  .banner span{display:inline-block;background:rgba(255,255,255,.94);border:2px solid #3d3631;border-radius:8px;
+    padding:6px 12px;font-size:13px;font-weight:600;line-height:1.5;max-width:88%}
+  .banner small{display:block;font-size:11px;font-weight:400;color:#6b625b}
+  .banner.hide{opacity:0}
+  .how{margin-top:12px;font-size:12px;color:var(--soft);line-height:1.7}
+
+  /* 행운의 편지 */
+  .letter{margin-top:22px;display:none}
+  .letter.show{display:block;animation:pop .6s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  .letter .paper{background:#fffdf7;border:1px solid var(--line);border-radius:6px;padding:30px 24px 26px;
+    box-shadow:0 8px 24px rgba(61,54,49,.08);position:relative}
+  .letter .paper::before{content:"";position:absolute;inset:8px;border:1px dashed #e4d3c2;border-radius:3px;pointer-events:none}
+  .letter .no{font-size:11px;letter-spacing:.3em;color:var(--accent)}
+  .letter .title{font-size:17px;margin:10px 0 16px}
+  .letter .msg{font-size:15px;line-height:1.9}
+  .letter .from{margin-top:18px;font-size:12px;color:var(--soft)}
+  .letter button{margin-top:16px;font:inherit;font-size:14px;padding:10px 20px;border-radius:999px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+
+  footer{padding:48px 20px 70px;text-align:center;font-size:12px;color:var(--soft);border-top:1px solid var(--line)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease, transform 1s ease}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- 1. 인트로 -->
+<div id="intro">
+  <div class="photo" id="introPhoto"></div>
+  <div class="cover">
+    <div class="small">WEDDING INVITATION</div>
+    <div class="names serif" id="introNames"></div>
+    <div class="small" id="introDate"></div>
+    <div class="tap">화면을 눌러 열어보세요</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 2. 맨 위 사진 -->
+  <div class="hero" id="hero">
+    <div class="txt">
+      <div class="date" id="heroDate"></div>
+      <div class="names serif" id="heroNames"></div>
+    </div>
+  </div>
+
+  <!-- 3. 결혼 멘트 -->
+  <section class="greeting reveal">
+    <div class="label">INVITATION</div>
+    <h2 class="serif">소중한 분들을 초대합니다</h2>
+    <p id="greetingText"></p>
+    <div class="parents" id="parents"></div>
+  </section>
+
+  <!-- 4. 식장 정보 -->
+  <section class="reveal">
+    <div class="label">LOCATION</div>
+    <h2 class="serif">오시는 길</h2>
+    <div class="when" id="when"></div>
+    <div class="map-btns">
+      <a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a>
+      <a id="naverMap" target="_blank" rel="noopener">네이버 지도</a>
+    </div>
+    <div class="info" id="infoList"></div>
+  </section>
+
+  <!-- 5. 픽셀 러닝 게임 -->
+  <section class="reveal">
+    <div class="label">MINI GAME</div>
+    <h2 class="serif">결혼까지 골인!</h2>
+    <p class="sub">연애 1년차부터 7년차까지 함께 달려<br>결혼식장에 도착하면 행운의 편지를 드려요 💌</p>
+
+    <div class="game-box" id="gameBox">
+      <canvas id="game"></canvas>
+      <div class="hud"><span id="hudYear"></span><span class="lives" id="hudLives"></span></div>
+      <div class="banner hide" id="banner"><span id="bannerText"></span></div>
+      <div class="overlay" id="overlay">
+        <div class="big" id="ovBig">터치해서 시작</div>
+        <div class="mid" id="ovMid">화면을 누르면 점프해요<br>3번까지는 부딪혀도 괜찮아요</div>
+        <button id="ovBtn" style="display:none"></button>
+      </div>
+    </div>
+    <div class="how">화면을 톡 누르면 점프 · ♥가 남아 있으면 부딪혀도 계속 달려요<br>3년차의 배려·존중을 먹으면 ♥가 회복돼요</div>
+
+    <div class="letter" id="letter">
+      <div class="paper">
+        <div class="no" id="letterNo"></div>
+        <div class="title serif">행운의 편지</div>
+        <div class="msg" id="letterMsg"></div>
+        <div class="from" id="letterFrom"></div>
+      </div>
+      <button id="replay">다시 플레이하기</button>
+    </div>
+  </section>
+
+  <footer>함께해 주셔서 감사합니다</footer>
+</div>
+
+<script>
+/* =========================================================
+   ✏️ 여기만 고치면 돼요
+   ========================================================= */
+const CONFIG = {
+  groom: "김석준",
+  bride: "권나경",
+  dateText: "2027. 10. 02 SAT",
+  whenText: "2027년 10월 2일 토요일 오후 0시",
+  hall: "○○웨딩홀 0층 ○○홀",
+  address: "울산광역시 ○○구 ○○로 000",
+
+  introPhoto: "images/intro.jpg",   // 터치하면 나오는 사진
+  mainPhoto:  "images/main.jpg",    // 맨 위 사진
+
+  greeting: [
+    "서로 다른 길을 걷던 두 사람이",
+    "이제 같은 길을 함께 걸어가려 합니다.",
+    "",
+    "저희의 새로운 시작을",
+    "따뜻한 마음으로 축복해 주시면",
+    "더없는 기쁨으로 간직하겠습니다."
+  ],
+  parents: [
+    { father: "○○○", mother: "○○○", role: "의 아들", name: "석준" },
+    { father: "○○○", mother: "○○○", role: "의 딸",   name: "나경" }
+  ],
+
+  kakaoMapUrl: "https://map.kakao.com/",
+  naverMapUrl: "https://map.naver.com/",
+
+  info: [
+    { title: "주차", text: "예식장 지하 주차장 이용 (2시간 무료)" },
+    { title: "버스", text: "○○정류장 하차 · 000, 000번" },
+    { title: "자가용", text: "내비게이션에 '○○웨딩홀' 검색" }
+  ],
+
+  // 게임: 연차별 제목과 안내 (우리 이야기로 바꿔 보세요)
+  years: [
+    { title: "서로를 알아가기",     hint: "낯선 돌멩이를 뛰어넘어요" },
+    { title: "맞춰가기",           hint: "성격 차이 선인장을 조심해요" },
+    { title: "양보하기",           hint: "고집 벽돌은 넘고, 배려·존중은 점프해서 모아요" },
+    { title: "서로의 편이 되어주기", hint: "🔨 망치로 나쁜 일을 부숴요! 점프 안 해도 돼요" },
+    { title: "하나되기",           hint: "⚡ 부스터를 먹고 벽을 부숴요!" },
+    { title: "하나되기",           hint: "멈추지 말고 돌진!" },
+    { title: "하나되기",           hint: "마지막 벽만 넘으면 결혼식장!" }
+  ],
+  // 5~7년차에 부수는 벽 (순서대로)
+  walls: ["집", "웨딩 준비", "사람들의 시선"],
+
+  // 행운의 편지 30장 (게임을 깨면 한 장이 무작위로 나와요)
+  letters: [
+    "올해는 바라던 일이 하나씩 이루어지는 해가 될 거예요.",
+    "가까운 시일 안에 기분 좋은 연락이 찾아옵니다.",
+    "통장 잔고가 생각보다 빨리 불어날 운이에요.",
+    "오래 미뤄 둔 여행을 떠나기 딱 좋은 때예요.",
+    "당신을 몰래 응원하는 사람이 생각보다 많아요.",
+    "이번 달에는 맛있는 걸 먹을 일이 자주 생겨요.",
+    "건강운 최고! 잠만 잘 자면 모든 게 술술 풀려요.",
+    "일터에서 칭찬받을 일이 곧 생겨요.",
+    "잃어버렸던 물건을 뜻밖의 곳에서 찾게 돼요.",
+    "요즘 만난 사람 중에 귀인이 숨어 있어요.",
+    "복권 한 장 사 보세요. 혹시 모르잖아요?",
+    "연애 중이라면 더 깊어지고, 솔로라면 곧 인연이 와요.",
+    "미뤄 둔 일을 시작하면 생각보다 쉽게 끝나요.",
+    "웃을 일이 많아지는 한 달이 될 거예요.",
+    "가족과 함께하는 시간에 행운이 숨어 있어요.",
+    "새로 배우는 것이 큰 재산이 되는 해예요.",
+    "주말 하늘처럼 마음도 맑아질 거예요.",
+    "걱정하던 일이 별일 아니었다는 걸 곧 알게 돼요.",
+    "오랜 친구에게서 반가운 소식이 와요.",
+    "지갑을 열 일보다 채울 일이 많은 시기예요.",
+    "당신의 한마디가 누군가에게 큰 힘이 돼요.",
+    "이사, 이직, 새 출발 모두 순조로운 운이에요.",
+    "오늘의 행운의 색은 분홍색이에요.",
+    "가는 맛집마다 웨이팅 없이 바로 들어가는 운!",
+    "결혼식 뷔페에서 좋아하는 메뉴가 기다리고 있을지도?",
+    "몸도 마음도 가벼워지는 한 해가 될 거예요.",
+    "생각지 못한 선물을 받게 돼요.",
+    "노력한 만큼, 아니 그보다 조금 더 돌아와요.",
+    "당신이 바라는 그 일, 생각보다 가까이 와 있어요.",
+    "저희 결혼을 축하해 준 당신에게 평생 행운이 함께하길!"
+  ]
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const FALLBACK = "linear-gradient(160deg,#d9c7b3,#a88f78)";
+function setPhoto(el, src){
+  el.style.backgroundImage = FALLBACK;
+  const img = new Image();
+  img.onload = () => el.style.backgroundImage = `url("${src}")`;
+  img.src = src;
+}
+
+// ---------- 내용 채우기 ----------
+$("introNames").textContent = `${CONFIG.groom} · ${CONFIG.bride}`;
+$("introDate").textContent = CONFIG.dateText;
+$("heroNames").innerHTML = `${CONFIG.groom}<span>♥</span>${CONFIG.bride}`;
+$("heroDate").textContent = CONFIG.dateText;
+setPhoto($("introPhoto"), CONFIG.introPhoto);
+setPhoto($("hero"), CONFIG.mainPhoto);
+$("greetingText").innerHTML = CONFIG.greeting.map(l => l || "&nbsp;").join("<br>");
+$("parents").innerHTML = CONFIG.parents.map(p => `${p.father} · ${p.mother}${p.role} <b>${p.name}</b>`).join("<br>");
+$("when").innerHTML = `${CONFIG.whenText}<br><span class="hall">${CONFIG.hall}<br>${CONFIG.address}</span>`;
+$("kakaoMap").href = CONFIG.kakaoMapUrl;
+$("naverMap").href = CONFIG.naverMapUrl;
+$("infoList").innerHTML = CONFIG.info.map(i => `<div><h3>${i.title}</h3><p>${i.text}</p></div>`).join("");
+
+// ---------- 1. 인트로 ----------
+const intro = $("intro");
+document.body.style.overflow = "hidden";
+intro.addEventListener("click", function open(){
+  intro.removeEventListener("click", open);
+  intro.classList.add("step1");
+  setTimeout(() => intro.classList.add("step2"), 1800);
+  setTimeout(() => intro.classList.add("done"), 2600);
+  setTimeout(() => { intro.remove(); document.body.style.overflow = ""; }, 3900);
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// =========================================================
+// 5. 픽셀 러닝 게임
+// =========================================================
+(() => {
+  const cv = $("game"), ctx = cv.getContext("2d");
+  const W = 200, H = 112, GROUND = 96;
+  cv.width = W; cv.height = H;
+
+  const PAL = { h:"#2b2522", s:"#f3c9a8", e:"#2b2522", k:"#2f3542", w:"#ffffff", r:"#e8506a", b:"#7a4b33",
+    v:"#eef0ff", p:"#f4a6b8", g:"#5f9e5a", G:"#7fbf6f", o:"#b9a796", d:"#8d7b6a", y:"#f6d365", Y:"#f0a531",
+    m:"#a3a9b3", M:"#6f7680", X:"#4a4458", q:"#b5543c", Q:"#e3c7a8" };
+
+  // ---------- 픽셀 그림 ('.' = 투명) ----------
+  const GROOM_TOP = ["..hhhhhh..",".hhhhhhhh.",".hssssssh.",".sesssess.",".ssssssss.","..ssssss..",
+                     "...wrrw...",".kkkwwkkk.","kkkkwwkkkk","skkkwwkkks",".kkkkkkkk.",".kkkkkkkk."];
+  const GROOM_LEG = [["..kk..kk..","..kk..kk..",".hhh..hhh."],[".kk....kk.",".kk....kk.","hhh....hhh"],
+                     ["..kkkkkk..","..hh..hh..",".........."]];
+  const BRIDE_TOP = [".vbbbbbbv.","vbbbbbbbbv","vbssssssbv","vsesssessv","vspssssps.","v.ssssss.v",
+                     "v..wwww...",".wwwwwwww.","wwwwwwwwww","swwwwwwwps",".wwwwwwpp.",".wwwwwwww."];
+  const BRIDE_LEG = [["wwwwwwwwww","wwwwwwwwww",".ss....ss."],["wwwwwwwwww","wwwwwwwwww","..ss..ss.."],
+                     ["wwwwwwwwww",".wwwwwwww.",".........."]];
+
+  const ROCK     = ["..oooo..",".oooooo.","oooodooo","ooodoooo","oodooooo","dddddddd"];
+  const ROCK_BIG = ["...ooo....","..oooooo..",".ooooodoo.","oooooodooo","ooooodoooo","oooodooooo","ooodoooooo","dddddddddd"];
+  const CACTUS   = ["...gg..","...gg..","g..gg..","g..gg.g","gGgGg.g","...gGgg","...gg..","...gg..","...gg..","...gg.."];
+  const CACTUS_T = ["..gg...","..gg...","..gg..g","g.gg..g","g.gg.Gg","gGgg.g.","..gGgg.","..gg...","..gg...",
+                    "..gg...","..gg...","..gg...","..gg..."];
+  const BRICK    = ["qqqQqqqq","QQQQQQQQ","qQqqqqQq","QQQQQQQQ","qqqQqqqq","QQQQQQQQ","qQqqqqQq"];
+  const FLOWER   = [".pp.pp.","pppwppp",".pwywp.","pppwppp",".pp.pp.","...G...","..GG..."];
+  const STAR     = ["...y...","..yyy..","yyyyyyy",".yyyyy.","..yyy..",".yy.yy.","y.....y"];
+  const BAD      = ["..XXXX....",".XXXXXXX..","XXXXXXXXXX","XwXXXXwXXX","XXwXXwXXXX","XXXXXXXXXX",
+                    ".XXXXXXXX.","....y.....","...yy.....","....y....."];
+  const BOLT     = ["....YY.","...yY..","..yy...",".yyyyy.","...yy..","..yy...",".yY....","YY....."];
+  const HAM_UP   = [".MMM.",".mmm.","..b..","..b..","..b.."];
+  const HAM_HIT  = ["...MM","bbbmm","...MM"];
+  const HOUSE    = ["....w....","...www...","..wwwww..",".wwwwwww.","wwwwwwwww",".wwqqqww.",".wwqqqww.",".wwqqqww."];
+  const RING     = ["..yyy..",".y...y.","y.....y","y.....y","y.....y",".y...y.","..yyy.."];
+  const EYES     = [".www..www.","wwwwwwwwww","wwkwwwwkww",".www..www."];
+  const MINI     = [".p.p.","ppppp",".ppp.","..p.."];
+  const WALL_ICON = [HOUSE, RING, EYES];
+
+  function draw(rows, x, y){
+    for (let j = 0; j < rows.length; j++){
+      const row = rows[j];
+      for (let i = 0; i < row.length; i++){
+        const c = row[i];
+        if (c === ".") continue;
+        ctx.fillStyle = PAL[c];
+        ctx.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1);
+      }
+    }
+  }
+
+  // ---------- 장애물 종류 ----------
+  // act: hurt(부딪히면 ♥-1) / gift(먹으면 ♥+1) / smash(망치로 부숨) / boost(부스터) / break(부스터로 벽 부숨)
+  const KIND = {
+    rock:       { spr: ROCK,     act: "hurt" },
+    rockBig:    { spr: ROCK_BIG, act: "hurt" },
+    cactus:     { spr: CACTUS,   act: "hurt" },
+    cactusTall: { spr: CACTUS_T, act: "hurt" },
+    brick:      { spr: BRICK,    act: "hurt" },
+    flower:     { spr: FLOWER,   act: "gift", lift: 21, name: "배려" },
+    star:       { spr: STAR,     act: "gift", lift: 21, name: "존중" },
+    bad:        { spr: BAD,      act: "smash" },
+    booster:    { spr: BOLT,     act: "boost", lift: 3 },
+    wall:       { w: 12, h: 46,  act: "break" }
+  };
+  for (const k in KIND){ const s = KIND[k]; if (s.spr){ s.w = s.spr[0].length; s.h = s.spr.length; } s.lift = s.lift || 0; }
+
+  // 연차별 등장 순서
+  const SEQ = [
+    ["rock", "rockBig", "rock", "rock", "rockBig"],                   // 1년차 낯선 돌멩이
+    ["cactus", "cactusTall", "cactus", "cactus", "cactusTall"],      // 2년차 성격 차이 선인장
+    ["brick", "flower", "brick", "star", "brick", "flower", "brick"], // 3년차 고집 벽돌 + 배려·존중
+    ["bad", "bad", "bad", "bad", "bad"],                              // 4년차 나쁜 일 (망치)
+    ["booster", "wall"],                                              // 5년차 부스터 + 벽
+    ["wall"],                                                         // 6년차 벽
+    ["wall"]                                                          // 7년차 벽
+  ];
+  const YEARS = SEQ.length, MAX_LIVES = 3;
+  const GX = 27, BX = 15;
+
+  // ---------- 상태 ----------
+  let state = "ready";            // ready | run | fail | arrive | goal
+  let yi = 0, seqI = 0, items = [], gapLeft = 50;
+  let py = 0, vy = 0, onGround = true;
+  let lives = MAX_LIVES, inv = 0, boost = false, hammer = false, swing = 0, shake = 0;
+  let wallI = 0, lastBreak = "";
+  let t = 0, groundOff = 0, arch = null, particles = [];
+  const clouds = [{x:30,y:16,s:.25},{x:120,y:26,s:.18},{x:170,y:12,s:.3}];
+
+  function speed(){
+    if (state === "arrive") return 110;
+    if (boost) return 170;
+    return [70, 78, 84, 90, 95][Math.min(yi, 4)];
+  }
+
+  // ---------- 화면 표시 ----------
+  const ov = $("overlay"), ovBig = $("ovBig"), ovMid = $("ovMid"), ovBtn = $("ovBtn");
+  function showOverlay(big, mid, btn, onBtn){
+    ovBig.textContent = big; ovMid.innerHTML = mid || "";
+    if (btn){ ovBtn.style.display = ""; ovBtn.textContent = btn; ovBtn.onclick = e => { e.stopPropagation(); onBtn(); }; }
+    else ovBtn.style.display = "none";
+    ov.classList.remove("hide");
+  }
+  function hideOverlay(){ ov.classList.add("hide"); }
+  function updateHUD(){
+    $("hudYear").textContent = yi < YEARS ? `연애 ${yi + 1}년차 · ${CONFIG.years[yi].title}` : "결혼식장 도착!";
+    $("hudLives").textContent = boost ? "⚡ 무적" : "♥".repeat(lives) + "♡".repeat(MAX_LIVES - lives);
+  }
+  let bannerTimer;
+  function banner(title, small, ms){
+    $("bannerText").innerHTML = title + (small ? `<small>${small}</small>` : "");
+    $("banner").classList.remove("hide");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => $("banner").classList.add("hide"), ms || 2200);
+  }
+  function yearBanner(prefix){
+    const y = CONFIG.years[yi];
+    banner(`연애 ${yi + 1}년차 · ${y.title}`, (prefix ? prefix + " " : "") + y.hint);
+  }
+
+  // ---------- 진행 ----------
+  function startYear(){
+    items = []; seqI = 0; gapLeft = 60;
+    py = 0; vy = 0; onGround = true;
+    lives = MAX_LIVES; inv = 0;
+    hammer = yi === 3;
+    boost = yi >= 5;
+    wallI = Math.max(0, yi - 4);
+    state = "run"; hideOverlay(); updateHUD(); yearBanner();
+  }
+  function resetGame(){
+    yi = 0; arch = null; particles = []; lastBreak = "";
+    $("letter").classList.remove("show");
+    startYear();
+  }
+  function nextYear(){
+    yi++;
+    if (yi >= YEARS){
+      state = "arrive"; arch = { x: W + 6 }; hammer = false; updateHUD();
+      banner(`💥 '${lastBreak}' 돌파!`, "결혼식장으로 직행!");
+      return;
+    }
+    seqI = 0; gapLeft = 60;
+    hammer = yi === 3;
+    updateHUD();
+    if (yi === 3) yearBanner("🔨 망치 획득!");
+    else if (yi >= 5) yearBanner(`💥 '${lastBreak}' 돌파!`);
+    else yearBanner();
+  }
+
+  function jump(){
+    if (state === "ready"){ resetGame(); return; }
+    if (state !== "run") return;
+    if (hammer) swing = .25;
+    if (onGround){ vy = 190; onGround = false; }
+  }
+  $("gameBox").addEventListener("pointerdown", e => { if (e.target !== ovBtn) jump(); });
+
+  function spawn(){
+    const name = SEQ[yi][seqI++];
+    const o = { name, k: KIND[name], x: W + 4 };
+    if (name === "wall"){ o.label = CONFIG.walls[wallI] || ""; o.icon = WALL_ICON[wallI % 3]; wallI++; }
+    items.push(o);
+    gapLeft = boost || name === "booster" ? 95 : Math.max(speed() * .9, 70) + Math.random() * 55;
+  }
+
+  function overlap(o){
+    const k = o.k;
+    const px1 = BX + 1, px2 = GX + 9, ptop = GROUND - 15 - py + 2, pbot = GROUND - py;
+    const ox1 = o.x + 1, ox2 = o.x + k.w - 1, obot = GROUND - k.lift, otop = obot - k.h + 1;
+    return px2 > ox1 && px1 < ox2 && pbot > otop && ptop < obot;
+  }
+
+  function debris(x, y, colors, n, power){
+    for (let i = 0; i < n; i++)
+      particles.push({ x, y, vx: (Math.random() - .3) * (power || 60), vy: -20 - Math.random() * 50,
+        life: .6 + Math.random() * .5, color: colors[i % colors.length], size: Math.random() < .3 ? 2 : 1 });
+  }
+  function hearts(x, y, n){
+    for (let i = 0; i < n; i++)
+      particles.push({ x, y, vx: (Math.random() - .5) * 40, vy: -25 - Math.random() * 40, life: 1.2 + Math.random(), sprite: MINI });
+  }
+
+  function hurt(o){
+    o.hit = true;
+    if (lives > 0){
+      lives--; inv = 1.3; shake = .3; updateHUD();
+      banner(lives > 0 ? "앗! 괜찮아요, 다시 힘내요" : "조심! 마지막 기회예요", `남은 ♥ ${lives}개`, 1100);
+    } else {
+      state = "fail";
+      showOverlay(`앗! ${yi + 1}년차에서 넘어졌어요`, "괜찮아요, 사랑은 다시 일어서는 거예요",
+                  `${yi + 1}년차 다시 도전`, startYear);
+    }
+  }
+
+  function goal(){
+    state = "goal"; updateHUD();
+    hearts(26, GROUND - 20, 26);
+    setTimeout(() => showOverlay("💒 결혼 골인!", "7년을 함께 달려 결혼식장에 도착했어요", "💌 행운의 편지 열기", openLetter), 1200);
+  }
+  function openLetter(){
+    const n = Math.floor(Math.random() * CONFIG.letters.length);
+    $("letterNo").textContent = `No. ${String(n + 1).padStart(2, "0")} / ${CONFIG.letters.length}`;
+    $("letterMsg").textContent = CONFIG.letters[n];
+    $("letterFrom").textContent = `from. ${CONFIG.groom} ♥ ${CONFIG.bride}`;
+    $("letter").classList.add("show");
+    showOverlay("결혼 골인 완료!", "편지는 아래에서 확인하세요", "다시 플레이", resetGame);
+  }
+  $("replay").onclick = () => { resetGame(); $("gameBox").scrollIntoView({ behavior: "smooth", block: "center" }); };
+
+  // ---------- 업데이트 ----------
+  function update(dt){
+    t += dt;
+    const moving = state === "run" || state === "arrive";
+    clouds.forEach(c => { c.x -= c.s * (moving ? (boost ? 60 : 20) : 6) * dt; if (c.x < -20) c.x = W + 10; });
+    if (inv > 0) inv -= dt;
+    if (swing > 0) swing -= dt;
+    if (shake > 0) shake -= dt;
+
+    if (moving){
+      const sp = speed();
+      groundOff = (groundOff + sp * dt) % 8;
+      if (!onGround){
+        vy -= 560 * dt; py += vy * dt;
+        if (py <= 0){ py = 0; vy = 0; onGround = true; }
+      }
+      items.forEach(o => o.x -= sp * dt);
+
+      if (state === "run"){
+        gapLeft -= sp * dt;
+        if (seqI < SEQ[yi].length && gapLeft <= 0) spawn();
+
+        for (const o of items){
+          if (o.dead || o.hit || !overlap(o)) continue;
+          const act = o.k.act;
+          if (act === "hurt"){ if (inv <= 0 && !boost){ hurt(o); if (state !== "run") return; } }
+          else if (act === "gift"){
+            o.dead = true; lives = Math.min(MAX_LIVES, lives + 1); updateHUD();
+            hearts(o.x + 3, GROUND - o.k.lift - 4, 6); banner(`${o.k.name} 획득!`, "♥ 하나 회복", 900);
+          }
+          else if (act === "smash"){
+            o.dead = true; swing = .3; shake = .15;
+            debris(o.x + 5, GROUND - 6, [PAL.X, PAL.M, PAL.y], 14, 90);
+          }
+          else if (act === "boost"){
+            o.dead = true; boost = true; updateHUD();
+            debris(o.x + 3, GROUND - 8, [PAL.y, PAL.Y, PAL.w], 16, 70);
+            banner("⚡ 부스터 획득!", "하나된 힘으로 벽을 부수며 돌진!", 1800);
+          }
+          else if (act === "break"){
+            o.dead = true; shake = .35; lastBreak = o.label;
+            debris(o.x + 2, GROUND - 24, [PAL.q, PAL.Q, PAL.q], 30, 160);
+          }
+        }
+        items = items.filter(o => !o.dead && o.x > -20);
+        if (seqI >= SEQ[yi].length && items.every(o => o.x + o.k.w < BX)) nextYear();
+      } else if (arch){
+        items = [];
+        arch.x -= sp * dt;
+        if (onGround && arch.x <= 10){ arch.x = 10; goal(); }
+      }
+    }
+
+    particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.sprite ? 25 : 140) * dt; p.life -= dt; });
+    particles = particles.filter(p => p.life > 0);
+    if (state === "goal" && Math.random() < dt * 4) hearts(15 + Math.random() * 24, GROUND - 18, 1);
+  }
+
+  // ---------- 그리기 ----------
+  function drawWall(o){
+    const top = GROUND - o.k.h, x = Math.round(o.x);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, top, 12, o.k.h); ctx.clip();
+    ctx.fillStyle = PAL.Q; ctx.fillRect(x, top, 12, o.k.h);
+    ctx.fillStyle = PAL.q;
+    for (let r = 0; r * 4 < o.k.h; r++)
+      for (let c = (r % 2 ? 0 : -3); c < 12; c += 6) ctx.fillRect(x + c, top + r * 4, 5, 3);
+    ctx.restore();
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(x - 1, top + 12, 14, 13);
+    const ic = o.icon;
+    draw(ic, x + Math.floor((12 - ic[0].length) / 2), top + 13 + Math.floor((11 - ic.length) / 2));
+  }
+  function drawArch(x){
+    const top = GROUND - 36;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, top, 3, 36); ctx.fillRect(x + 27, top, 3, 36);
+    ctx.fillRect(x + 1, top - 2, 28, 3); ctx.fillRect(x + 4, top - 5, 22, 3); ctx.fillRect(x + 9, top - 7, 12, 2);
+    [[1,-1],[6,-4],[12,-6],[18,-6],[23,-4],[28,-1],[0,8],[29,14],[0,20],[29,26]]
+      .forEach(([fx, fy], i) => { ctx.fillStyle = i % 2 ? PAL.p : "#f7d6e0"; ctx.fillRect(x + fx, top + fy, 2, 2); });
+  }
+
+  function render(){
+    ctx.save();
+    if (shake > 0) ctx.translate(Math.round((Math.random() - .5) * 3), 0);
+
+    const pink = boost || state === "arrive" || state === "goal";
+    const g = ctx.createLinearGradient(0, 0, 0, GROUND);
+    g.addColorStop(0, pink ? "#ffd3e0" : (yi === 3 ? "#d6dbe6" : "#cfe8f3"));
+    g.addColorStop(1, "#f7f3ec");
+    ctx.fillStyle = g; ctx.fillRect(-4, 0, W + 8, H);
+
+    ctx.fillStyle = "#ffffff";
+    clouds.forEach(c => { const x = Math.round(c.x); ctx.fillRect(x, c.y, 14, 3); ctx.fillRect(x + 3, c.y - 2, 8, 2); });
+
+    // 부스터 속도선
+    if (boost && state === "run"){
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      for (let i = 0; i < 6; i++){ const yy = 20 + ((i * 37 + Math.floor(t * 60)) % 70); ctx.fillRect((W - ((t * 400 + i * 53) % (W + 40))), yy, 18, 1); }
+    }
+
+    // 땅
+    ctx.fillStyle = "#9bc48a"; ctx.fillRect(-4, GROUND, W + 8, 3);
+    ctx.fillStyle = "#c9b18f"; ctx.fillRect(-4, GROUND + 3, W + 8, H - GROUND - 3);
+    ctx.fillStyle = "#b59c7b";
+    for (let x = -Math.round(groundOff); x < W; x += 8) ctx.fillRect(x, GROUND + 7, 3, 1);
+    for (let x = -Math.round(groundOff) + 4; x < W; x += 13) ctx.fillRect(x, GROUND + 11, 2, 1);
+
+    if (arch) drawArch(arch.x);
+
+    items.forEach(o => {
+      if (o.name === "wall") return drawWall(o);
+      let y = GROUND - o.k.h - o.k.lift;
+      if (o.k.act === "gift" || o.k.act === "boost") y += Math.round(Math.sin(t * 5 + o.x * .1));
+      if (o.k.act === "boost" && Math.floor(t * 8) % 2){ ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillRect(o.x - 2, y - 2, o.k.w + 4, o.k.h + 4); }
+      draw(o.k.spr, o.x, y);
+    });
+
+    // 커플
+    const moving = state === "run" || state === "arrive";
+    const f = !onGround ? 2 : moving ? (Math.floor(t * (boost ? 14 : 8)) % 2) : 0;
+    const y = GROUND - 15 - py;
+    if (boost && state === "run"){
+      ["#e8506a","#f0a531","#f6d365","#7fbf6f","#6aa8e8","#a78bdb"].forEach((c, i) => {
+        ctx.fillStyle = c; ctx.fillRect(0, y + 3 + i, BX, 1);
+      });
+    }
+    const blink = inv > 0 && Math.floor(t * 12) % 2;
+    if (!blink){
+      draw(BRIDE_TOP, BX, y); draw(BRIDE_LEG[f], BX, y + 12);
+      draw(GROOM_TOP, GX, y); draw(GROOM_LEG[f], GX, y + 12);
+      ctx.fillStyle = PAL.s; ctx.fillRect(BX + 10, y + 9, 2, 1);
+      if (hammer) swing > 0 ? draw(HAM_HIT, GX + 9, y + 6) : draw(HAM_UP, GX + 9, y + 2);
+    }
+
+    particles.forEach(p => {
+      if (p.sprite) draw(p.sprite, p.x, p.y);
+      else { ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
+    });
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function loop(now){
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    update(dt); render();
+    requestAnimationFrame(loop);
+  }
+  updateHUD();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
